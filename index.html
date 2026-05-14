@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberPoster FX</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <header class="topbar">
+    <a href="/">Späť</a>
+    <span class="project-tag">frontend-only canvas projekt</span>
+  </header>
+
+  <main class="app-shell">
+    <section class="hero-panel">
+      <div>
+        <p class="eyebrow">Cyberpunk / Neon / Glitch editor</p>
+        <h1>CyberPoster FX</h1>
+        <p class="intro">
+          Nahraj obrázok alebo plagát, vyber efekt, vytiahni automatickú paletu, uprav nadpis
+          a exportuj statický frame alebo krátky animovaný loop priamo z HTML5 Canvasu.
+        </p>
+      </div>
+
+      <div class="quick-guide" aria-label="Krátky návod">
+        <strong>Krátky návod</strong>
+        <ol>
+          <li>Nahraj obrázok cez súbor alebo drag &amp; drop zónu.</li>
+          <li>Zvoľ efekt, preset alebo vygeneruj tri vizuálne varianty.</li>
+          <li>Dolaď nadpis, potiahni Before/After slider a exportuj PNG/JPG/WebM.</li>
+        </ol>
+        <details class="shortcuts">
+          <summary>Klávesové skratky</summary>
+          <ul>
+            <li><kbd>R</kbd> náhodný efekt</li>
+            <li><kbd>E</kbd> export PNG/JPG</li>
+            <li><kbd>Space</kbd> reset</li>
+            <li><kbd>V</kbd> Before/After slider</li>
+            <li><kbd>O</kbd> pôvodný obrázok</li>
+            <li><kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>, <kbd>-</kbd> výber efektu</li>
+            <li><kbd>↑</kbd>/<kbd>↓</kbd> intenzita ±5%</li>
+            <li><kbd>←</kbd>/<kbd>→</kbd> compare slider (v móde V)</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="workspace-grid" aria-label="Pracovná plocha aplikácie">
+      <aside class="control-panel">
+        <div class="panel-title">
+          <span>INPUT</span>
+          <small>obrázok alebo plagát</small>
+        </div>
+
+        <label class="file-picker" for="imageInput">
+          <input id="imageInput" type="file" accept="image/*">
+          <span>Vybrať obrázok</span>
+        </label>
+
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Drag and drop zóna pre obrázok">
+          <span class="drop-kicker">Drag &amp; drop</span>
+          <strong>Presuň obrázok sem</strong>
+          <small>PNG, JPG, WEBP alebo GIF frame</small>
+        </div>
+
+        <div id="imageInfo" class="media-info" aria-live="polite">
+          Žiadny vlastný obrázok nie je nahratý
+        </div>
+
+        <div class="field">
+          <label for="effectSelect">Efekt</label>
+          <select id="effectSelect">
+            <option value="neon">Neon Pulse</option>
+            <option value="glitch">Glitch</option>
+            <option value="scanlines">Cyberpunk Scanlines</option>
+            <option value="particles">Particle Rain</option>
+            <option value="zoom">Cinematic Zoom</option>
+            <option value="duotone">Duotone Pop</option>
+            <option value="hologram">Hologram Drift</option>
+            <option value="pixel">Pixel Mosaic</option>
+            <option value="thermal">Thermal Vision</option>
+            <option value="edge">Edge Aura</option>
+            <option value="imageparticles">Particles From Image</option>
+            <option value="ascii">ASCII Art</option>
+            <option value="halftone">Halftone Comic</option>
+            <option value="crtvhs">CRT / VHS</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Presety</span>
+          <div class="preset-grid">
+            <button type="button" class="preset-btn" data-preset="cyberpunk">Cyberpunk</button>
+            <button type="button" class="preset-btn" data-preset="retro">Retro</button>
+            <button type="button" class="preset-btn" data-preset="hologram">Hologram</button>
+            <button type="button" class="preset-btn" data-preset="thermal">Thermal</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="range-row">
+            <label for="intensityRange">Intenzita</label>
+            <output id="intensityValue" for="intensityRange">65%</output>
+          </div>
+
+          <input id="intensityRange" type="range" min="0" max="100" value="65">
+        </div>
+
+        <div class="field">
+          <div class="range-row">
+            <label for="titleInput">Nadpis plagátu</label>
+            <output id="titleCounter" for="titleInput">9/38</output>
+          </div>
+          <input
+            id="titleInput"
+            type="text"
+            maxlength="38"
+            value="NEON CITY"
+            placeholder="Napr. NIGHT RUNNER"
+          >
+        </div>
+
+        <div class="field">
+          <label for="titleColor">Farba nadpisu</label>
+          <div class="color-row">
+            <input id="titleColor" class="color-input" type="color" value="#f7fbff">
+            <output id="titleColorValue" for="titleColor">#F7FBFF</output>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Paleta z obrázka</span>
+          <div id="paletteSwatches" class="palette-swatches" aria-label="Automaticky zistené farby"></div>
+        </div>
+
+        <div class="field">
+          <div class="range-row">
+            <label for="titleSizeRange">Veľkosť nadpisu</label>
+            <output id="titleSizeValue" for="titleSizeRange">104px</output>
+          </div>
+          <input id="titleSizeRange" type="range" min="52" max="132" value="104">
+        </div>
+
+        <div class="field">
+          <div class="range-row">
+            <label for="titlePositionRange">Pozícia nadpisu</label>
+            <output id="titlePositionValue" for="titlePositionRange">16%</output>
+          </div>
+          <input id="titlePositionRange" type="range" min="12" max="72" value="16">
+        </div>
+
+        <label class="toggle-row" for="maskTitle">
+          <input id="maskTitle" type="checkbox">
+          <span>Text za svetlými časťami</span>
+        </label>
+
+        <label class="toggle-row" for="animateTitle">
+          <input id="animateTitle" type="checkbox">
+          <span>Animovaný (rozpadnutý) nadpis</span>
+        </label>
+
+        <label class="toggle-row" for="showOriginal">
+          <input id="showOriginal" type="checkbox">
+          <span>Zobraziť pôvodný obrázok</span>
+        </label>
+
+        <label class="toggle-row" for="compareMode">
+          <input id="compareMode" type="checkbox">
+          <span>Before / After slider</span>
+        </label>
+
+        <div class="field">
+          <button id="variantBtn" type="button" class="secondary wide-btn">Vygenerovať 3 verzie</button>
+          <div id="variantGrid" class="variant-grid" aria-label="Náhľady variantov"></div>
+        </div>
+
+        <div class="export-options">
+          <div class="field">
+            <label for="exportFormat">Formát</label>
+            <select id="exportFormat">
+              <option value="png">PNG</option>
+              <option value="jpeg">JPG</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="exportSize">Export</label>
+            <select id="exportSize">
+              <option value="1080x1350">1080 × 1350</option>
+              <option value="1000x1000">1000 × 1000</option>
+              <option value="2160x2700">2160 × 2700</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="exportBtn" type="button">Exportovať</button>
+          <button id="recordBtn" type="button">Export WebM</button>
+          <button id="shareBtn" type="button" class="secondary" hidden>Zdieľať</button>
+          <button id="randomBtn" type="button">Náhodný efekt</button>
+          <button id="resetBtn" type="button" class="secondary">Reset</button>
+        </div>
+      </aside>
+
+      <section class="output-panel">
+        <div class="panel-title">
+          <span>OUTPUT</span>
+          <small id="statusText">Demo vizuál je pripravený</small>
+        </div>
+
+        <div id="canvasFrame" class="canvas-frame">
+          <canvas
+            id="posterCanvas"
+            width="1080"
+            height="1350"
+            aria-label="Výstupný animovaný cyberpunk plagát"
+          ></canvas>
+          <div id="compareHandle" class="compare-handle" aria-hidden="true">
+            <span></span>
+          </div>
+          <div id="revealOverlay" class="reveal-overlay" aria-hidden="true"></div>
+          <div id="recordSpinner" class="record-spinner" aria-hidden="true">
+            <div class="record-dot"></div>
+            <span>Nahrávam <strong id="recordTimer">4.0s</strong></span>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
